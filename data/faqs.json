@@ -1,0 +1,82 @@
+[
+  {
+    "faq_id": "vpn-password-change",
+    "category": "network",
+    "title": "VPN does not connect after a password change",
+    "question": "Why does the corporate VPN fail after I change my password?",
+    "answer": "First confirm that you can sign in to the organization's approved account portal. Disconnect the VPN, remove only the saved VPN credential through the approved operating-system credential manager, and reconnect using the updated account password. Do not share your password or MFA code with support. If the account is locked or MFA keeps failing, ask the identity or network support team to review the sign-in logs.",
+    "tags": ["vpn", "password", "authentication", "network"]
+  },
+  {
+    "faq_id": "vpn-unreachable",
+    "category": "network",
+    "title": "VPN server appears unreachable",
+    "question": "What should I check when the VPN server cannot be reached?",
+    "answer": "Check whether the device has a working internet connection, confirm that the correct approved VPN gateway is selected, and check the organization's service-status notice. If other users are also affected, report the incident as a possible shared network outage. Do not change firewall or routing settings unless an authorized network engineer instructs you to do so.",
+    "tags": ["vpn", "gateway", "connectivity", "network"]
+  },
+  {
+    "faq_id": "database-timeout",
+    "category": "database",
+    "title": "Database connection timeout",
+    "question": "What does a database connection timeout usually mean?",
+    "answer": "A timeout means the application did not receive a database connection response within the configured time. Record the error time, application name, environment, and whether other users are affected. Check the approved service-health dashboard and recent deployment notices. Do not restart a production database or change connection-pool settings without the database owner. Escalate repeated or multi-user failures to the database team.",
+    "tags": ["database", "timeout", "connection", "sql"]
+  },
+  {
+    "faq_id": "http-403",
+    "category": "access",
+    "title": "Application returns HTTP 403 Forbidden",
+    "question": "Why am I getting a 403 Forbidden error?",
+    "answer": "A 403 response generally means the server understood the request but did not allow the requested access. Confirm that you are signed in with the expected work account, check whether your role should have access, and try the approved sign-out/sign-in process. If access is still denied, provide the application name, exact time, request or correlation ID, and the resource you were trying to open. Do not attempt to bypass access controls.",
+    "tags": ["403", "forbidden", "permissions", "access"]
+  },
+  {
+    "faq_id": "mfa-not-working",
+    "category": "access",
+    "title": "Multi-factor authentication is not working",
+    "question": "What should I do when my MFA prompt or code is rejected?",
+    "answer": "Check that the device time is set automatically, that you are responding to the sign-in request you initiated, and that you are using the organization's registered authentication method. Never approve an unexpected MFA prompt and never share a one-time code. If prompts are unexpected or repeated, stop and report a possible account-security issue to the identity/security team.",
+    "tags": ["mfa", "authentication", "account", "security"]
+  },
+  {
+    "faq_id": "application-slow",
+    "category": "application",
+    "title": "Business application is running slowly",
+    "question": "What information should I collect when an application is slow?",
+    "answer": "Record the application name, affected feature, approximate start time, device and network context, and whether the issue affects one user or several. Compare the behavior with the approved service-status page and note any recent changes. Avoid repeatedly submitting transactions because this can create duplicates. Escalate if the slowdown affects multiple users or a business-critical process.",
+    "tags": ["application", "slow", "performance", "latency"]
+  },
+  {
+    "faq_id": "account-locked",
+    "category": "access",
+    "title": "Work account is locked",
+    "question": "What should I do if my work account is locked?",
+    "answer": "Use only the organization's approved account-unlock or password-reset process. If the self-service process is unavailable, contact the identity support team and provide the account username through the approved support channel. Do not send passwords, recovery codes, or MFA codes in a ticket or chat. Repeated unexpected lockouts should be investigated by the identity team.",
+    "tags": ["account", "locked", "password", "identity"]
+  },
+  {
+    "faq_id": "suspicious-email",
+    "category": "security",
+    "title": "I received a suspicious email or link",
+    "question": "What should I do if I receive a suspicious email or click a suspicious link?",
+    "answer": "Do not reply, open attachments, or enter credentials. Use the organization's official phishing-reporting process. If you already clicked the link or entered credentials, report it immediately to the security team and follow their instructions. Do not delete the message unless the security team asks you to preserve or remove it. Security incidents require human review.",
+    "tags": ["phishing", "email", "security", "malware"]
+  },
+  {
+    "faq_id": "multi-user-outage",
+    "category": "other",
+    "title": "Several employees report the same issue",
+    "question": "What should I do when multiple employees report the same service problem?",
+    "answer": "Treat this as a possible shared-service incident. Capture the affected service, approximate start time, locations or teams affected, and representative error messages. Link related tickets where your ITSM process supports it and notify the responsible service owner. Do not treat each report as an isolated single-user issue. Multiple-user and possible outage incidents should be reviewed by a human engineer.",
+    "tags": ["outage", "multiple users", "incident", "service"]
+  },
+  {
+    "faq_id": "device-wont-start",
+    "category": "hardware",
+    "title": "Work laptop will not start",
+    "question": "What basic checks are safe when a work laptop will not start?",
+    "answer": "Check that the power adapter is connected to a known-working outlet, inspect the cable and adapter for visible damage, and allow the device to charge briefly. Disconnect non-essential peripherals and try the normal power button once. Do not open the device or attempt internal repairs. If there is heat, a burning smell, swelling, liquid damage, or visible damage, disconnect power if safe and contact hardware support immediately.",
+    "tags": ["laptop", "hardware", "power", "boot"]
+  }
+]

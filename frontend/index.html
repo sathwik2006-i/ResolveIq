@@ -1,0 +1,601 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ResolveIQ | Incident Operations</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">R</div>
+
+            <div>
+                <h2>ResolveIQ</h2>
+                <span>AI Operations Center</span>
+            </div>
+        </div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <a href="#incidentOverview" class="nav-item active" id="incidentNavItem">
+            <span>▦</span>
+            Incident Overview
+        </a>
+
+        <a href="#faqCenter" class="nav-item" id="faqNavItem">
+            <span>?</span>
+            FAQ Knowledge Center
+        </a>
+
+        <div class="sidebar-bottom">
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                Backend connected
+            </div>
+
+            <span class="sidebar-version">
+                ResolveIQ MVP v0.3.0
+            </span>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div>
+                <h1>Incident Operations</h1>
+                <p>Monitor, investigate and manage IT incidents.</p>
+            </div>
+
+            <div class="header-actions">
+
+                <button id="newIncidentBtn" class="primary-btn">
+                    + New Incident
+                </button>
+
+                <button id="refreshBtn" class="secondary-btn">
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- ERROR MESSAGE -->
+
+        <div
+            id="errorMessage"
+            class="error-message hidden"
+            role="alert"
+        ></div>
+
+
+        <!-- ======================================
+             INCIDENT METRICS
+        ======================================= -->
+
+        <section class="metrics-grid" id="incidentOverview">
+
+            <div class="metric-card">
+                <span>Total Incidents</span>
+                <h2 id="totalIncidents">0</h2>
+                <small>All stored incident records</small>
+            </div>
+
+            <div class="metric-card">
+                <span>Awaiting Review</span>
+                <h2 id="pendingIncidents">0</h2>
+                <small>Require human attention</small>
+            </div>
+
+            <div class="metric-card">
+                <span>High / Critical</span>
+                <h2 id="highIncidents">0</h2>
+                <small>Elevated priority incidents</small>
+            </div>
+
+            <div class="metric-card">
+                <span>Resolved / Closed</span>
+                <h2 id="resolvedIncidents">0</h2>
+                <small>Completed incident records</small>
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             INCIDENT ANALYTICS
+        ======================================= -->
+
+        <section class="analytics-grid">
+
+            <!-- PRIORITY DISTRIBUTION -->
+
+            <div class="panel chart-panel">
+
+                <div class="chart-heading">
+
+                    <div>
+                        <h2>Priority Distribution</h2>
+                        <p>Incident severity breakdown</p>
+                    </div>
+
+                    <span class="chart-icon">◈</span>
+
+                </div>
+
+                <div
+                    id="priorityChart"
+                    class="bar-chart"
+                    aria-label="Incident priority distribution"
+                >
+                    Loading analytics...
+                </div>
+
+            </div>
+
+
+            <!-- CATEGORY DISTRIBUTION -->
+
+            <div class="panel chart-panel">
+
+                <div class="chart-heading">
+
+                    <div>
+                        <h2>Incident Categories</h2>
+                        <p>Distribution by incident type</p>
+                    </div>
+
+                    <span class="chart-icon">▦</span>
+
+                </div>
+
+                <div
+                    id="categoryChart"
+                    class="bar-chart"
+                    aria-label="Incident category distribution"
+                >
+                    Loading analytics...
+                </div>
+
+            </div>
+
+
+            <!-- STATUS DISTRIBUTION -->
+
+            <div class="panel chart-panel">
+
+                <div class="chart-heading">
+
+                    <div>
+                        <h2>Incident Status</h2>
+                        <p>Current operational status</p>
+                    </div>
+
+                    <span class="chart-icon">◷</span>
+
+                </div>
+
+                <div
+                    id="statusChart"
+                    class="bar-chart"
+                    aria-label="Incident status distribution"
+                >
+                    Loading analytics...
+                </div>
+
+            </div>
+
+
+            <!-- DAILY INCIDENT TREND -->
+
+            <div class="panel chart-panel">
+
+                <div class="chart-heading">
+
+                    <div>
+                        <h2>Incident Activity</h2>
+                        <p>Daily incidents over the last 7 days</p>
+                    </div>
+
+                    <span class="chart-icon">↗</span>
+
+                </div>
+
+                <div
+                    id="dailyTrendChart"
+                    class="daily-chart"
+                    aria-label="Daily incident trend"
+                >
+                    Loading analytics...
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ======================================
+             INCIDENT REGISTER
+        ======================================= -->
+
+        <section class="panel">
+
+            <div class="panel-heading">
+
+                <div>
+                    <h2>Incident Register</h2>
+                    <p>View and manage submitted IT incidents.</p>
+                </div>
+
+                <span id="recordCount" class="record-count">
+                    0 records
+                </span>
+
+            </div>
+
+
+            <!-- FILTERS -->
+
+            <div class="filters">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search incident ID or description..."
+                    aria-label="Search incidents"
+                >
+
+                <select id="statusFilter" aria-label="Filter by status">
+
+                    <option value="">All Statuses</option>
+
+                    <option value="awaiting_human_review">
+                        Awaiting Review
+                    </option>
+
+                    <option value="recommendation_ready">
+                        Recommendation Ready
+                    </option>
+
+                    <option value="in_progress">
+                        In Progress
+                    </option>
+
+                    <option value="resolved">
+                        Resolved
+                    </option>
+
+                    <option value="closed">
+                        Closed
+                    </option>
+
+                </select>
+
+
+                <select id="priorityFilter" aria-label="Filter by priority">
+
+                    <option value="">All Priorities</option>
+
+                    <option value="critical">Critical</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+
+                </select>
+
+
+                <select id="categoryFilter" aria-label="Filter by category">
+
+                    <option value="">All Categories</option>
+
+                    <option value="network">Network</option>
+                    <option value="database">Database</option>
+                    <option value="application">Application</option>
+                    <option value="access">Access</option>
+                    <option value="security">Security</option>
+                    <option value="hardware">Hardware</option>
+                    <option value="other">Other</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- INCIDENT TABLE -->
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>INCIDENT ID</th>
+                            <th>DESCRIPTION</th>
+                            <th>CATEGORY</th>
+                            <th>PRIORITY</th>
+                            <th>STATUS</th>
+                            <th>CREATED</th>
+                            <th>ACTION</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="incidentTable">
+
+                        <tr>
+                            <td colspan="7" class="empty-state">
+                                Loading incidents...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- ======================================
+             FAQ KNOWLEDGE CENTER
+        ======================================= -->
+
+        <section class="panel faq-panel" id="faqCenter">
+            <div class="panel-heading">
+                <div>
+                    <h2>FAQ Knowledge Center</h2>
+                    <p>Search common IT questions and give feedback on the guidance.</p>
+                </div>
+                <span class="record-count" id="faqCount">Loading FAQs...</span>
+            </div>
+
+            <div class="filters faq-filters">
+                <input
+                    type="search"
+                    id="faqSearchInput"
+                    placeholder="Search VPN, database, access, security..."
+                    aria-label="Search FAQs"
+                >
+                <select id="faqCategoryFilter" aria-label="Filter FAQs by category">
+                    <option value="">All FAQ categories</option>
+                    <option value="network">Network</option>
+                    <option value="database">Database</option>
+                    <option value="application">Application</option>
+                    <option value="access">Access</option>
+                    <option value="security">Security</option>
+                    <option value="hardware">Hardware</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div id="faqResults" class="faq-grid" aria-live="polite">
+                <p class="empty-state">Loading FAQs...</p>
+            </div>
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ==========================================
+     CREATE NEW INCIDENT DIALOG
+=========================================== -->
+
+<dialog id="createIncidentDialog">
+
+    <div class="dialog-header">
+
+        <div>
+            <span class="dialog-label">AI INCIDENT INTAKE</span>
+            <h2>Submit New Incident</h2>
+        </div>
+
+        <button
+            id="closeCreateDialog"
+            class="close-btn"
+            type="button"
+            aria-label="Close dialog"
+        >
+            ×
+        </button>
+
+    </div>
+
+
+    <form id="createIncidentForm">
+
+        <div class="form-group">
+
+            <label for="incidentQuestion">
+                Describe the IT incident
+            </label>
+
+            <textarea
+                id="incidentQuestion"
+                name="question"
+                rows="6"
+                minlength="5"
+                maxlength="5000"
+                placeholder="Example: An employee is unable to connect to the corporate VPN. The application displays an authentication failed error..."
+                required
+            ></textarea>
+
+            <small>
+                Describe the observed symptoms and affected services.
+                Do not include passwords, API keys or authentication tokens.
+            </small>
+
+        </div>
+
+
+        <div class="form-info">
+
+            <strong>What happens next?</strong>
+
+            <p>
+                ResolveIQ will classify the incident, retrieve relevant
+                troubleshooting documentation, generate an AI recommendation
+                and determine whether human review is required.
+            </p>
+
+        </div>
+
+
+        <div class="form-actions">
+
+            <button
+                type="button"
+                id="cancelCreateIncident"
+                class="secondary-btn"
+            >
+                Cancel
+            </button>
+
+            <button
+                type="submit"
+                id="submitIncidentBtn"
+                class="primary-btn"
+            >
+                Analyse Incident →
+            </button>
+
+        </div>
+
+        <p
+            id="createIncidentMessage"
+            aria-live="polite"
+        ></p>
+
+    </form>
+
+</dialog>
+
+
+<!-- ==========================================
+     INCIDENT DETAILS DIALOG
+=========================================== -->
+
+<dialog id="incidentDialog">
+
+    <div class="dialog-header">
+
+        <div>
+            <span class="dialog-label">INCIDENT DETAILS</span>
+            <h2 id="detailIncidentId">Incident</h2>
+        </div>
+
+        <button
+            id="closeDialog"
+            class="close-btn"
+            type="button"
+            aria-label="Close incident details"
+        >
+            ×
+        </button>
+
+    </div>
+
+
+    <div id="incidentDetails"></div>
+
+
+    <!-- STATUS MANAGEMENT -->
+
+    <div class="update-section">
+
+        <div class="resolution-note-group hidden" id="resolutionNoteGroup">
+            <label for="resolutionNote">Support engineer resolution notes</label>
+            <textarea
+                id="resolutionNote"
+                rows="4"
+                maxlength="3000"
+                placeholder="Describe what the support engineer did to resolve the issue. Do not include passwords, tokens or other secrets."
+            ></textarea>
+            <small>Required when marking an incident as resolved. This note becomes searchable for future similar incidents.</small>
+        </div>
+
+        <label for="newStatus">
+            Update incident status
+        </label>
+
+        <div class="status-update">
+
+            <select id="newStatus">
+
+                <option value="awaiting_human_review">
+                    Awaiting Human Review
+                </option>
+
+                <option value="recommendation_ready">
+                    Recommendation Ready
+                </option>
+
+                <option value="in_progress">
+                    In Progress
+                </option>
+
+                <option value="resolved">
+                    Resolved
+                </option>
+
+                <option value="closed">
+                    Closed
+                </option>
+
+            </select>
+
+            <button
+                id="updateStatusBtn"
+                class="primary-btn"
+                type="button"
+            >
+                Update Status
+            </button>
+
+        </div>
+
+        <p
+            id="updateMessage"
+            aria-live="polite"
+        ></p>
+
+    </div>
+
+</dialog>
+
+
+<!-- ==========================================
+     JAVASCRIPT
+=========================================== -->
+
+<script src="/static/app.js" defer></script>
+
+</body>
+
+</html>

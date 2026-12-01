@@ -1,0 +1,11 @@
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+langchain==1.5.2
+langchain-ollama==1.2.0
+langchain-chroma==1.2.0
+langchain-text-splitters==1.2.0
+langgraph==1.2.24
+chromadb==1.5.9
+pypdf==7.2.0
+python-multipart==0.0.34
+python-dotenv==1.2.4
